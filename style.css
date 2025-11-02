@@ -1,0 +1,102 @@
+body {
+    margin: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to top, #00708f, #00b894);
+    background-repeat: no-repeat;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+h1 {
+    margin: 20px 0 5px 0;
+}
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 60%;
+    margin: 0;
+    padding: 0;
+}
+
+.accordion-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.accordion-header {
+    background-color: #000000;
+    border-radius: 10px;
+    color: white;
+    cursor: default;
+    padding: 15px;
+    text-align: strat;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    width: 100%;
+    position: relative;
+    cursor: pointer;
+}
+
+.downarrow {
+    position: absolute;
+    right: 15px;
+    bottom: 10px;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 10px;
+}
+
+
+.accordion-content {
+    width: 20%;
+    border: 2px solid #000000;
+    border-radius: 10px;
+    padding: 0 1rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease, width 0.2s ease;
+}
+
+
+.accordion-item.active .accordion-content {
+    width: 100%;
+    max-height: 150px;
+    padding: 0 1rem;
+}
+
+
+
+
+.accordion-content.animation {
+    animation: hoverStretch 0.4s ease-in-out;
+}
+
+@keyframes hoverStretch {
+  0% {
+    transform: scaleY(1);
+    max-height: 0;
+    width: 20%;
+  }
+  50% {
+    transform: scaleY(2); 
+    max-height: 5px;
+    width: 30%;
+  }
+  100% {
+    transform: scaleY(1); 
+    max-height: 0;
+    width: 20%;
+  }
+}
+
+
